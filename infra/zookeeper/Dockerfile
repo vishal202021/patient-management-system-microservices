@@ -1,1 +1,2 @@
-FROM quay.io/bitnami/zookeeper:3.9
+FROM zookeeper:3.9
+
