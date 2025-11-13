@@ -1,4 +1,4 @@
-FROM bitnami/kafka:3.6.0
+FROM bitnami/kafka:3.7.0
 
 ENV KAFKA_CFG_NODE_ID=1
 ENV KAFKA_CFG_PROCESS_ROLES=broker,controller
