@@ -1,0 +1,13 @@
+### update an existing patient entity
+PUT http://localhost:4000/patients/223e4567-e89b-12d3-a456-426614174014
+Content-Type: application/json
+
+{
+  "name": "suraj Jadhav",
+  "email": "isabella.walker@example.com",
+  "address": "Arangoan Jadhav Mala",
+  "dateOfBirth": "2001-11-23"
+
+}
+
+###

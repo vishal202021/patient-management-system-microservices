@@ -1,0 +1,12 @@
+### GET request to example server
+POST  http://localhost:4004/api/appointment
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+ "patientId": "af075c61-e675-4448-9a96-0c0b306898fc",
+  "doctorId": "4eac8d71-1e74-4200-95c3-b4fad57aa577",
+  "appointmentTime": "2025-11-12T10:30:00"
+}
+
+###

@@ -1,0 +1,884 @@
+{
+  "version": "39.0.0",
+  "artifacts": {
+    "localstack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/unknown-region",
+      "properties": {
+        "templateFile": "localstack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-${AWS::Region}",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-${AWS::Region}"
+      },
+      "metadata": {
+        "/localstack/PatientManagementVPC/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPC522067E7"
+          }
+        ],
+        "/localstack/PatientManagementVPC/PublicSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCPublicSubnet1SubnetC8305E9D"
+          }
+        ],
+        "/localstack/PatientManagementVPC/PublicSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCPublicSubnet1RouteTableA48D3D3E"
+          }
+        ],
+        "/localstack/PatientManagementVPC/PublicSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCPublicSubnet1RouteTableAssociationA39A24A4"
+          }
+        ],
+        "/localstack/PatientManagementVPC/PublicSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCPublicSubnet1DefaultRoute1E407ABB"
+          }
+        ],
+        "/localstack/PatientManagementVPC/IsolatedSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCIsolatedSubnet1Subnet3F9059A7"
+          }
+        ],
+        "/localstack/PatientManagementVPC/IsolatedSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCIsolatedSubnet1RouteTableA0411A1E"
+          }
+        ],
+        "/localstack/PatientManagementVPC/IsolatedSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCIsolatedSubnet1RouteTableAssociation75B8E86B"
+          }
+        ],
+        "/localstack/PatientManagementVPC/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCIGWA0746919"
+          }
+        ],
+        "/localstack/PatientManagementVPC/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementVPCVPCGW1FFEFAEB"
+          }
+        ],
+        "/localstack/AuthServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceDbSubnetGroup12237DD0"
+          }
+        ],
+        "/localstack/AuthServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceDbSecurityGroup4A0F0427"
+          }
+        ],
+        "/localstack/AuthServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackAuthServiceDbSecretBE08D4303fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/AuthServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceDbSecretAttachment4C4A1911"
+          }
+        ],
+        "/localstack/AuthServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceDb4EA10E77"
+          }
+        ],
+        "/localstack/PatientServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceDbSubnetGroup1312FFB6"
+          }
+        ],
+        "/localstack/PatientServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceDbSecurityGroupCEB42CD9"
+          }
+        ],
+        "/localstack/PatientServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackPatientServiceDbSecretE29F42EC3fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/PatientServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceDbSecretAttachment54460532"
+          }
+        ],
+        "/localstack/PatientServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceDb4C436D31"
+          }
+        ],
+        "/localstack/BillingServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceDbSubnetGroup5EF62EA7"
+          }
+        ],
+        "/localstack/BillingServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceDbSecurityGroup8EB1D9F9"
+          }
+        ],
+        "/localstack/BillingServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackBillingServiceDbSecretCCE6CDCF3fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/BillingServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceDbSecretAttachment5B19B017"
+          }
+        ],
+        "/localstack/BillingServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceDbBD123C6F"
+          }
+        ],
+        "/localstack/NotificationServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceDbSubnetGroup96979A73"
+          }
+        ],
+        "/localstack/NotificationServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceDbSecurityGroupD5F1DE37"
+          }
+        ],
+        "/localstack/NotificationServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackNotificationServiceDbSecretF0A946433fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/NotificationServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceDbSecretAttachment41733353"
+          }
+        ],
+        "/localstack/NotificationServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceDb3F399AAE"
+          }
+        ],
+        "/localstack/AppointmentServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceDbSubnetGroupBE22C52E"
+          }
+        ],
+        "/localstack/AppointmentServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceDbSecurityGroup83F3745A"
+          }
+        ],
+        "/localstack/AppointmentServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackAppointmentServiceDbSecretCDA2FDDF3fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/AppointmentServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceDbSecretAttachmentDBE2AACF"
+          }
+        ],
+        "/localstack/AppointmentServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceDbA06787A7"
+          }
+        ],
+        "/localstack/DoctorServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceDbSubnetGroup5DBFC6E3"
+          }
+        ],
+        "/localstack/DoctorServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceDbSecurityGroup75F4B44F"
+          }
+        ],
+        "/localstack/DoctorServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackDoctorServiceDbSecret3AC399403fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/DoctorServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceDbSecretAttachment450253BB"
+          }
+        ],
+        "/localstack/DoctorServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceDb44C8D0B3"
+          }
+        ],
+        "/localstack/AnalyticServiceDb/SubnetGroup/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceDbSubnetGroup9D9FCB38"
+          }
+        ],
+        "/localstack/AnalyticServiceDb/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceDbSecurityGroup5F65C023"
+          }
+        ],
+        "/localstack/AnalyticServiceDb/Secret/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "localstackAnalyticServiceDbSecret09A772C33fdaad7efa858a3daf9490cf0a702aeb"
+          }
+        ],
+        "/localstack/AnalyticServiceDb/Secret/Attachment/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceDbSecretAttachment3CF2B474"
+          }
+        ],
+        "/localstack/AnalyticServiceDb/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceDb25E1AA91"
+          }
+        ],
+        "/localstack/AuthServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/PatientServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/BillingServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/NotificationServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/AppointmentServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/DoctorServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/AnalyticServiceDbHealthCheck": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceDbHealthCheck"
+          }
+        ],
+        "/localstack/MskCluster": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "MskCluster"
+          }
+        ],
+        "/localstack/PatientManagementCluster/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementCluster98E10F8D"
+          }
+        ],
+        "/localstack/PatientManagementCluster/DefaultServiceDiscoveryNamespace/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientManagementClusterDefaultServiceDiscoveryNamespace72C5F264"
+          }
+        ],
+        "/localstack/AuthServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceTaskTaskRoleE466B974"
+          }
+        ],
+        "/localstack/AuthServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceTask82E6680D"
+          }
+        ],
+        "/localstack/AuthServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceTaskExecutionRoleA1258495"
+          }
+        ],
+        "/localstack/AuthServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceTaskExecutionRoleDefaultPolicyF20AD0D3"
+          }
+        ],
+        "/localstack/AuthServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceLogGroup34125B38"
+          }
+        ],
+        "/localstack/AuthService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/AuthService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthService3C2B741A"
+          }
+        ],
+        "/localstack/AuthService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AuthServiceSecurityGroup67F2FA7D"
+          }
+        ],
+        "/localstack/BillingServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceTaskTaskRole7A547BBF"
+          }
+        ],
+        "/localstack/BillingServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceTask30D9C66E"
+          }
+        ],
+        "/localstack/BillingServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceTaskExecutionRole11FE8DE2"
+          }
+        ],
+        "/localstack/BillingServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceTaskExecutionRoleDefaultPolicy4F4033C9"
+          }
+        ],
+        "/localstack/BillingServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceLogGroupDD61E740"
+          }
+        ],
+        "/localstack/BillingService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/BillingService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceFEB36D90"
+          }
+        ],
+        "/localstack/BillingService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BillingServiceSecurityGroup3783AD35"
+          }
+        ],
+        "/localstack/AnalyticServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceTaskTaskRole576027EE"
+          }
+        ],
+        "/localstack/AnalyticServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceTaskE7BC419B"
+          }
+        ],
+        "/localstack/AnalyticServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceTaskExecutionRoleE87E7170"
+          }
+        ],
+        "/localstack/AnalyticServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceTaskExecutionRoleDefaultPolicy6A29EA91"
+          }
+        ],
+        "/localstack/AnalyticServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceLogGroupA9ABA6F6"
+          }
+        ],
+        "/localstack/AnalyticService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/AnalyticService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceA230E41A"
+          }
+        ],
+        "/localstack/AnalyticService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AnalyticServiceSecurityGroupDB76DE62"
+          }
+        ],
+        "/localstack/PatientServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceTaskTaskRole4FB5B4E2"
+          }
+        ],
+        "/localstack/PatientServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceTaskF865B565"
+          }
+        ],
+        "/localstack/PatientServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceTaskExecutionRole3782903B"
+          }
+        ],
+        "/localstack/PatientServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceTaskExecutionRoleDefaultPolicy3866E91E"
+          }
+        ],
+        "/localstack/PatientServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceLogGroup4A5C3809"
+          }
+        ],
+        "/localstack/PatientService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/PatientService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceA65AB800"
+          }
+        ],
+        "/localstack/PatientService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "PatientServiceSecurityGroup547BE1F2"
+          }
+        ],
+        "/localstack/NotificationServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceTaskTaskRole58BCD3DB"
+          }
+        ],
+        "/localstack/NotificationServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceTask93BAB0D4"
+          }
+        ],
+        "/localstack/NotificationServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceTaskExecutionRole190B86DD"
+          }
+        ],
+        "/localstack/NotificationServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceTaskExecutionRoleDefaultPolicy8602E48E"
+          }
+        ],
+        "/localstack/NotificationServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceLogGroup3C875A22"
+          }
+        ],
+        "/localstack/NotificationService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/NotificationService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationService2154020D"
+          }
+        ],
+        "/localstack/NotificationService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "NotificationServiceSecurityGroup76796F84"
+          }
+        ],
+        "/localstack/AppointmentServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceTaskTaskRoleD5D0037F"
+          }
+        ],
+        "/localstack/AppointmentServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceTaskBB37E76A"
+          }
+        ],
+        "/localstack/AppointmentServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceTaskExecutionRoleDD950807"
+          }
+        ],
+        "/localstack/AppointmentServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceTaskExecutionRoleDefaultPolicyD63ADB21"
+          }
+        ],
+        "/localstack/AppointmentServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceLogGroup93CCAC53"
+          }
+        ],
+        "/localstack/AppointmentService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/AppointmentService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentService352A8D4E"
+          }
+        ],
+        "/localstack/AppointmentService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "AppointmentServiceSecurityGroupEFFB651D"
+          }
+        ],
+        "/localstack/DoctorServiceTask/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceTaskTaskRoleA52CBC79"
+          }
+        ],
+        "/localstack/DoctorServiceTask/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceTask08BC8F27"
+          }
+        ],
+        "/localstack/DoctorServiceTask/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceTaskExecutionRoleB1C96AFC"
+          }
+        ],
+        "/localstack/DoctorServiceTask/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceTaskExecutionRoleDefaultPolicy646EB8DD"
+          }
+        ],
+        "/localstack/DoctorServiceLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceLogGroup7844D23F"
+          }
+        ],
+        "/localstack/DoctorService": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/DoctorService/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceB6124CBE"
+          }
+        ],
+        "/localstack/DoctorService/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DoctorServiceSecurityGroup422881B4"
+          }
+        ],
+        "/localstack/ApiGateWayTaskDefinition/TaskRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGateWayTaskDefinitionTaskRole1EF046C0"
+          }
+        ],
+        "/localstack/ApiGateWayTaskDefinition/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGateWayTaskDefinitionD8AF1173"
+          }
+        ],
+        "/localstack/ApiGateWayTaskDefinition/ExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGateWayTaskDefinitionExecutionRoleE6A2A832"
+          }
+        ],
+        "/localstack/ApiGateWayTaskDefinition/ExecutionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGateWayTaskDefinitionExecutionRoleDefaultPolicyCB0D6D42"
+          }
+        ],
+        "/localstack/ApiGatewayLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayLogGroupA9770429"
+          }
+        ],
+        "/localstack/ApiGatewayService/LB/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceLB661D42EC"
+          }
+        ],
+        "/localstack/ApiGatewayService/LB/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceLBSecurityGroup0E508841"
+          }
+        ],
+        "/localstack/ApiGatewayService/LB/SecurityGroup/to localstackApiGatewayServiceSecurityGroup47EA876B:4004": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceLBSecurityGrouptolocalstackApiGatewayServiceSecurityGroup47EA876B40040666B611"
+          }
+        ],
+        "/localstack/ApiGatewayService/LB/PublicListener/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceLBPublicListenerA86B9BC4"
+          }
+        ],
+        "/localstack/ApiGatewayService/LB/PublicListener/ECSGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceLBPublicListenerECSGroup0BFE5495"
+          }
+        ],
+        "/localstack/ApiGatewayService/LoadBalancerDNS": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceLoadBalancerDNS40D66446"
+          }
+        ],
+        "/localstack/ApiGatewayService/ServiceURL": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceServiceURL8E0540A6"
+          }
+        ],
+        "/localstack/ApiGatewayService/Service": [
+          {
+            "type": "aws:cdk:warning",
+            "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+            "trace": [
+              "Annotations.addMessage (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:1608)",
+              "Annotations.addWarningV2 (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\core\\lib\\annotations.js:1:825)",
+              "new BaseService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\base\\base-service.js:1:8100)",
+              "new FargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs\\lib\\fargate\\fargate-service.js:1:3551)",
+              "new ApplicationLoadBalancedFargateService (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-kernel-Xlo7h8\\node_modules\\aws-cdk-lib\\aws-ecs-patterns\\lib\\fargate\\application-load-balanced-fargate-service.js:1:3340)",
+              "Kernel._Kernel_create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:549:25)",
+              "Kernel.create (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:219:93)",
+              "KernelHost.processRequest (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15482:36)",
+              "KernelHost.run (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15442:22)",
+              "Immediate._onImmediate (C:\\Users\\dell\\AppData\\Local\\Temp\\jsii-java-runtime13869980689504216447\\lib\\program.js:15443:45)",
+              "process.processImmediate (node:internal/timers:485:21)"
+            ]
+          }
+        ],
+        "/localstack/ApiGatewayService/Service/Service": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayService4908847F"
+          }
+        ],
+        "/localstack/ApiGatewayService/Service/SecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceSecurityGroup867C9DB1"
+          }
+        ],
+        "/localstack/ApiGatewayService/Service/SecurityGroup/from localstackApiGatewayServiceLBSecurityGroup008100C9:4004": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiGatewayServiceSecurityGroupfromlocalstackApiGatewayServiceLBSecurityGroup008100C94004D3A7817C"
+          }
+        ]
+      },
+      "displayName": "localstack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

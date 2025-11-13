@@ -1,0 +1,4 @@
+### GET billings of patient
+GET http://localhost:4004/api/billing
+Authorization: Bearer {{token}}
+###

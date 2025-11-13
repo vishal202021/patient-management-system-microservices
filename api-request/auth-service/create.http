@@ -1,0 +1,10 @@
+### Register User
+POST http://localhost:4004/auth/register
+Content-Type: application/json
+
+{
+  "email":"tusharmirpagar@gmail.com",
+  "password":"Tushar@123",
+  "role": "PATIENT"
+}
+###

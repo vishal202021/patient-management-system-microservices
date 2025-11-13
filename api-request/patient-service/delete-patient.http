@@ -1,0 +1,4 @@
+### Delete an existing patient entity
+DELETE http://localhost:4004/api/patients/eea64109-24cf-4978-855e-31da481847a6
+Authorization: Bearer {{token}}
+###

@@ -1,0 +1,14 @@
+### GET request to example server
+GET http://localhost:4004/api/doctor
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Dr. Sneha Kulkarni",
+  "email": "sneha.kulkarni@hospitalmail.com",
+  "specialization": "Gynecology",
+  "phone": "9876001234",
+  "availability": "Tue-Thu-Sat, 1:00 PM - 7:00 PM",
+  "active": true
+}
+###

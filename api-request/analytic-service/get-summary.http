@@ -1,0 +1,2 @@
+GET http://localhost:4004/api/analytics/daily
+Authorization: Bearer {{token}}
