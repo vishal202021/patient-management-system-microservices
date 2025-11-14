@@ -1,0 +1,17 @@
+# Java
+target/
+*.class
+*.jar
+
+# Env
+.env
+.env.prod
+
+# Logs
+*.log
+
+# Node
+node_modules/
+
+# Docker
+**/data/

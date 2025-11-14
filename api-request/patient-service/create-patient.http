@@ -1,13 +1,14 @@
 ### Creates new patient entity
 POST http://localhost:4004/api/patients
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
-  "name": "Mohan Jadhav",
-  "email": "mohanjadhav@gmail.com",
+  "name": "Vishal Jadhav",
+  "email": "vishaljadhav55429@gmail.com",
   "address": "Arangoan Jadhav Mala",
-  "dateOfBirth": "1994-10-15",
-  "registeredDate": "2025-10-24"
+  "dateOfBirth": "2001-10-15",
+  "registeredDate": "2025-11-13"
 }
 
 

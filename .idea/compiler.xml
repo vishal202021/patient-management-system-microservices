@@ -10,7 +10,6 @@
         <module name="auth-service" />
         <module name="appointment-service" />
         <module name="billing-service1" />
-        <module name="infrastructure" />
         <module name="api-gateway" />
         <module name="patient-service" />
         <module name="analystics-service" />
@@ -29,6 +28,7 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="billing-service" target="21" />
+      <module name="infrastructure" target="25" />
       <module name="NotificationService" target="21" />
     </bytecodeTargetLevel>
   </component>

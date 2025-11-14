@@ -1,0 +1,353 @@
+version: "3.8"
+
+services:
+
+  # ---------------- ZOOKEEPER ----------------
+  zookeeper:
+    image: zookeeper:3.9
+    restart: always
+    env_file:
+      - .env.prod
+    networks:
+      - pm-network
+
+  # ---------------- KAFKA ----------------
+  kafka:
+    image: bitnamilegacy/kafka:3.7.0
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_CFG_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      ALLOW_PLAINTEXT_LISTENER: "yes"
+    depends_on:
+      - zookeeper
+    networks:
+      - pm-network
+
+  # ---------------- DATABASES ----------------
+
+  auth-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - auth-db-data:/var/lib/postgresql/data
+    ports:
+      - "${AUTH_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  patient-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - patient-db-data:/var/lib/postgresql/data
+    ports:
+      - "${PATIENT_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  billing-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - billing-db-data:/var/lib/postgresql/data
+    ports:
+      - "${BILLING_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  analytics-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - analytics-db-data:/var/lib/postgresql/data
+    ports:
+      - "${ANALYTICS_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  notification-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - notification-db-data:/var/lib/postgresql/data
+    ports:
+      - "${NOTIFICATION_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  appointment-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - appointment-db-data:/var/lib/postgresql/data
+    ports:
+      - "${APPOINTMENT_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  doctor-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - doctor-db-data:/var/lib/postgresql/data
+    ports:
+      - "${DOCTOR_DB_PORT}:5432"
+    networks:
+      - pm-network
+
+  # ---------------- SERVICES ----------------
+
+  auth-service:
+    image: auth-service:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://auth-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${AUTH_PORT}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - auth-db
+    networks:
+      - pm-network
+
+  billing-servce1:
+    image: billing-servce1:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://billing-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${BILLING_PORT}
+      GRPC_SERVER_PORT: ${GRPC_BILLING_PORT}
+    depends_on:
+      - billing-db
+    networks:
+      - pm-network
+
+  analystics-service:
+    image: analystics-service:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://analytics-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SERVER_PORT: ${ANALYTICS_PORT}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_HOST}:${KAFKA_PORT}
+      SPRING_KAFKA_CONSUMER_KEY_DESERIALIZER: org.apache.kafka.common.serialization.StringDeserializer
+      SPRING_KAFKA_CONSUMER_VALUE_DESERIALIZER: org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+    depends_on:
+      - analytics-db
+      - kafka
+    networks:
+      - pm-network
+
+  patient-service:
+    image: patient-service:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://patient-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${PATIENT_PORT}
+      BILLING_SERVICE_ADDRESS: billing-servce1
+      BILLING_SERVICE_GRPC_PORT: ${GRPC_BILLING_PORT}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_HOST}:${KAFKA_PORT}
+      SPRING_KAFKA_PRODUCER_KEY_SERIALIZER: org.apache.kafka.common.serialization.StringSerializer
+      SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER: org.apache.kafka.common.serialization.ByteArraySerializer
+
+    depends_on:
+      - patient-db
+      - billing-servce1
+      - kafka
+    networks:
+      - pm-network
+
+  notification-service:
+    image: notification-service:local
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://notification-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${NOTIFICATION_PORT}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_HOST}:${KAFKA_PORT}
+
+      SPRING_KAFKA_CONSUMER_KEY_DESERIALIZER: org.apache.kafka.common.serialization.StringDeserializer
+      SPRING_KAFKA_CONSUMER_VALUE_DESERIALIZER: org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+      # mail config...
+      SPRING_MAIL_HOST: smtp.gmail.com
+      SPRING_MAIL_PORT: "587"
+      SPRING_MAIL_USERNAME: ${MAIL_USER}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASS}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_REQUIRED: "true"
+
+    depends_on:
+      - notification-db
+      - kafka
+
+    networks:
+      - pm-network
+
+
+  appointment-service:
+    image: appointment-service:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://appointment-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${APPOINTMENT_PORT}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_HOST}:${KAFKA_PORT}
+      SPRING_KAFKA_PRODUCER_KEY_SERIALIZER: org.apache.kafka.common.serialization.StringSerializer
+      SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER: org.apache.kafka.common.serialization.ByteArraySerializer
+
+    depends_on:
+      - appointment-db
+      - kafka
+    networks:
+      - pm-network
+
+  doctor-service:
+    image: doctor-service:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://doctor-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${DOCTOR_PORT}
+    depends_on:
+      - doctor-db
+    networks:
+      - pm-network
+
+  api-gateway:
+    image: api-gateway:local
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      AUTH_SERVICE_URL: http://auth-service:${AUTH_PORT}
+      PATIENT_SERVICE_URL: http://patient-service:${PATIENT_PORT}
+      BILLING_SERVICE_URL: http://billing-servce1:${BILLING_PORT}
+      DOCTOR_SERVICE_URL: http://doctor-service:${DOCTOR_PORT}
+      APPOINTMENT_SERVICE_URL: http://appointment-service:${APPOINTMENT_PORT}
+      NOTIFICATION_SERVICE_URL: http://notification-service:${NOTIFICATION_PORT}
+      ANALYSTICS_SERVICE_URL: http://analystics-service:${ANALYTICS_PORT}
+      SERVER_PORT: ${GATEWAY_PORT}
+      SPRING_PROFILES_ACTIVE: prod
+    depends_on:
+      - auth-service
+      - patient-service
+      - billing-servce1
+      - doctor-service
+      - appointment-service
+      - notification-service
+      - analystics-service
+    ports:
+      - "4004:4004"
+    networks:
+      - pm-network
+
+
+
+
+volumes:
+  auth-db-data:
+  patient-db-data:
+  billing-db-data:
+  analytics-db-data:
+  notification-db-data:
+  appointment-db-data:
+  doctor-db-data:
+
+networks:
+  pm-network:
+    driver: bridge

@@ -3,8 +3,8 @@ POST http://localhost:4004/auth/register
 Content-Type: application/json
 
 {
-  "email":"tusharmirpagar@gmail.com",
-  "password":"Tushar@123",
-  "role": "PATIENT"
+  "email":"vishaljadhav55429@gmail.com",
+  "password":"Vishal@123",
+  "role": "ADMIN"
 }
 ###
