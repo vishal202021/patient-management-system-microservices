@@ -13,6 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.UUID;
 
@@ -76,4 +78,18 @@ public class PatientService {
          }
         return PatientMapper.toDTO(patient);
     }
+
+    public Long getTodayCount() {
+
+        return patientRepository.countByRegisteredDate(LocalDate.now());
+    }
+
+    public Long getMonthlyPatientCount() {
+            LocalDate start = LocalDate.now().withDayOfMonth(1);
+            LocalDate end = start.plusMonths(1);
+
+            return patientRepository.countPatientsThisMonth(start, end);
+        }
+
+
 }

@@ -64,8 +64,16 @@ public class PatientController {
         PatientResponseDTO patientResponseDTO = patientService.getPatientByEmail(email);
         return ResponseEntity.ok(patientResponseDTO);
     }
+    @GetMapping("/internal/today/count")
+    public ResponseEntity<Long> getTodayCount() {
+        Long count=patientService.getTodayCount();
+        return ResponseEntity.ok(count);
+    }
 
-
-
+    @GetMapping("/internal/month/count")
+    public ResponseEntity<Long> getMonthCount() {
+        Long count=patientService.getMonthlyPatientCount();
+        return ResponseEntity.ok(count);
+    }
 
 }

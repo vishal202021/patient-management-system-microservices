@@ -16,17 +16,19 @@
         <module name="integration-tests" />
         <module name="notification-service" />
       </profile>
-      <profile name="Annotation profile for doctor-service" enabled="true">
+      <profile name="Annotation profile for ai-services" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
           <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
         </processorPath>
+        <module name="ai-services" />
         <module name="doctor-service" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="ai-service" target="17" />
       <module name="billing-service" target="21" />
       <module name="infrastructure" target="25" />
       <module name="NotificationService" target="21" />
@@ -35,6 +37,8 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="NotificationService" options="-parameters" />
+      <module name="ai-service" options="-parameters" />
+      <module name="ai-services" options="-parameters" />
       <module name="analystics-service" options="-parameters" />
       <module name="api-gateway" options="-parameters" />
       <module name="appointment-service" options="-parameters" />

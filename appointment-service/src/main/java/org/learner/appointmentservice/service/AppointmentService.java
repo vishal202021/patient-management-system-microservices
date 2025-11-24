@@ -5,6 +5,8 @@ import org.learner.appointmentservice.model.Appointment;
 import org.learner.appointmentservice.repo.AppointmentRepo;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -64,5 +66,27 @@ public class AppointmentService {
         kafkaProducer.sendAppointmentEvent(event);
 
         return updated;
+    }
+
+    public Long getTodaysAppointments() {
+        LocalDate today = LocalDate.now();
+        LocalDateTime start = today.atStartOfDay();
+        LocalDateTime end = today.atTime(23, 59, 59);
+
+        return appointmentRepo.countByAppointmentTimeBetween(start, end);
+    }
+
+    public Long getMonthlyAppointments() {
+       LocalDate  today = LocalDate.now();
+       LocalDate first=today.withDayOfMonth(1);
+       LocalDate last=today.withDayOfMonth(today.lengthOfMonth());
+
+       LocalDateTime start = first.atStartOfDay();
+       LocalDateTime end = last.atTime(23, 59, 59);
+       return appointmentRepo.countByAppointmentTimeBetween(start, end);
+    }
+
+    public Long getAppointmentCountByStatus(String status) {
+        return appointmentRepo.countByStatusIgnoreCase(status);
     }
 }

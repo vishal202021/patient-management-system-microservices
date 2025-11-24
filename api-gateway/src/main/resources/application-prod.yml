@@ -1,0 +1,143 @@
+server:
+  port: 4004
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+
+        # ---------------- AUTH ----------------
+        - id: auth-service-route
+          uri: http://auth-service:4005
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=1
+
+        # ---------------- PATIENT ----------------
+        - id: patient-service-route
+          uri: http://patient-service:4000
+          predicates:
+            - Path=/api/patients/**
+          filters:
+            - StripPrefix=1
+            - JwtValidation
+
+        # Internal Today Count (no JWT)
+        - id: internal-patient-service-today-route
+          uri: http://patient-service:4000
+          predicates:
+            - Path=/patients/internal/today/count
+
+        # Internal Monthly Count (no JWT)
+        - id: internal-patient-service-month-route
+          uri: http://patient-service:4000
+          predicates:
+            - Path=/patients/internal/month/count
+
+          # ---------------- BILLING ----------------
+        - id: billing-service-route
+          uri: http://billing-servce1:4001
+          predicates:
+            - Path=/api/billing/billing
+          filters:
+            - StripPrefix=2
+            - JwtValidation
+
+        # INTERNAL BILLING ENDPOINTS (NO JWT)
+        - id: internal-billing-total
+          uri: http://billing-servce1:4001
+          predicates:
+            - Path=/billing/internal/total/revenue
+          filters:
+            - StripPrefix=1
+
+        - id: internal-billing-status
+          uri: http://billing-servce1:4001
+          predicates:
+            - Path=/billing/internal/status/{status}/count
+          filters:
+            - StripPrefix=1
+
+
+        # ---------------- APPOINTMENT ----------------
+        - id: appointment-service-route
+          uri: http://appointment-service:4008
+          predicates:
+            - Path=/api/appointment/**
+          filters:
+            - StripPrefix=1
+            - JwtValidation
+
+        # INTERNAL APPOINTMENT ENDPOINTS (NO JWT)
+        - id: internal-appointment-today
+          uri: http://appointment-service:4008
+          predicates:
+            - Path=/appointment/internal/today/count
+
+
+        - id: internal-appointment-month
+          uri: http://appointment-service:4008
+          predicates:
+            - Path=/appointment/internal/month/count
+
+
+        - id: internal-appointment-status
+          uri: http://appointment-service:4008
+          predicates:
+            - Path=/appointment/internal/status/{status}/count
+
+
+        # ---------------- DOCTOR ----------------
+        - id: doctor-service-route
+          uri: http://doctor-service:4007
+          predicates:
+            - Path=/api/doctor/**
+          filters:
+            - StripPrefix=1
+            - JwtValidation
+
+        # ---------------- ANALYTICS ----------------
+        - id: analytic-service-route
+          uri: http://analystics-service:4002
+          predicates:
+            - Path=/api/analytics/**
+          filters:
+            - StripPrefix=2
+            - JwtValidation
+
+        # ---------------- NOTIFICATION ----------------
+        - id: notification-service-route
+          uri: http://notification-service:4006
+          predicates:
+            - Path=/api/notification/**
+          filters:
+            - StripPrefix=1
+            - JwtValidation
+
+        # ---------------- AI SERVICE ----------------
+        - id: ai-services-route
+          uri: http://ai-services:4009
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+            - JwtValidation
+
+        - id: auth-swagger
+          uri: http://auth-service:4005
+          predicates:
+            - Path=/api-docs/auth
+          filters:
+            - RewritePath=/api-docs/auth,/v3/api-docs
+
+        - id: patient-swagger
+          uri: http://patient-service:4000
+          predicates:
+            - Path=/api-docs/patients
+          filters:
+            - RewritePath=/api-docs/patients,/v3/api-docs
+

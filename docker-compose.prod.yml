@@ -29,6 +29,15 @@ services:
     networks:
       - pm-network
 
+  #------AI-Redis----------------------
+  ai-redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - pm-network
+
   # ---------------- DATABASES ----------------
 
   auth-db:
@@ -143,9 +152,30 @@ services:
     networks:
       - pm-network
 
+  ai-db:
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ai-db-data:/var/lib/postgresql/data
+    ports:
+      - "${AI_DB_PORT}:5432"
+    networks:
+     - pm-network
+
+
+
   # ---------------- SERVICES ----------------
 
   auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
     image: auth-service:local
     restart: always
     env_file:
@@ -165,6 +195,9 @@ services:
       - pm-network
 
   billing-servce1:
+    build:
+      context: ./billing-servce1
+      dockerfile: Dockerfile
     image: billing-servce1:local
     restart: always
     env_file:
@@ -184,6 +217,9 @@ services:
       - pm-network
 
   analystics-service:
+    build:
+      context: ./analystics-service
+      dockerfile: Dockerfile
     image: analystics-service:local
     restart: always
     env_file:
@@ -208,6 +244,9 @@ services:
       - pm-network
 
   patient-service:
+    build:
+      context: ./patient-service
+      dockerfile: Dockerfile
     image: patient-service:local
     restart: always
     env_file:
@@ -234,6 +273,9 @@ services:
       - pm-network
 
   notification-service:
+    build:
+      context: ./notification-service
+      dockerfile: Dockerfile
     image: notification-service:local
     env_file:
       - .env.prod
@@ -268,6 +310,9 @@ services:
 
 
   appointment-service:
+    build:
+      context: ./appointment-service
+      dockerfile: Dockerfile
     image: appointment-service:local
     restart: always
     env_file:
@@ -291,6 +336,9 @@ services:
       - pm-network
 
   doctor-service:
+    build:
+      context: ./doctor-service
+      dockerfile: Dockerfile
     image: doctor-service:local
     restart: always
     env_file:
@@ -308,7 +356,38 @@ services:
     networks:
       - pm-network
 
+  ai-services:
+    build:
+       context: ./ai-services
+       dockerfile: Dockerfile
+    image: ai-services:local
+    restart: always
+    env_file:
+       - .env.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:postgresql://ai-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+      SERVER_PORT: ${AI_PORT}
+      GEMINI_API_KEY: ${KEY}
+      GEMINI_URL: ${URL}
+      SPRING_DATA_REDIS_HOST: ${REDIS_HOST}
+      SPRING_DATA_REDIS_PORT: ${REDIS_PORT}
+    depends_on:
+      - ai-db
+      - ai-redis
+    networks:
+       - pm-network
+
+
+
   api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
     image: api-gateway:local
     restart: always
     env_file:
@@ -321,6 +400,7 @@ services:
       APPOINTMENT_SERVICE_URL: http://appointment-service:${APPOINTMENT_PORT}
       NOTIFICATION_SERVICE_URL: http://notification-service:${NOTIFICATION_PORT}
       ANALYSTICS_SERVICE_URL: http://analystics-service:${ANALYTICS_PORT}
+      AI_SERVICES_URL: http://ai-services:${AI_PORT}
       SERVER_PORT: ${GATEWAY_PORT}
       SPRING_PROFILES_ACTIVE: prod
     depends_on:
@@ -331,6 +411,7 @@ services:
       - appointment-service
       - notification-service
       - analystics-service
+      - ai-services
     ports:
       - "4004:4004"
     networks:
@@ -347,6 +428,7 @@ volumes:
   notification-db-data:
   appointment-db-data:
   doctor-db-data:
+  ai-db-data:
 
 networks:
   pm-network:

@@ -3,8 +3,8 @@ POST http://localhost:4004/auth/login
 Content-Type: application/json
 
 {
-  "email": "shivanshdatrange@gmail.com",
-  "password": "Shivansh@123"
+  "email": "vishaljadhav55429@gmail.com",
+  "password": "Vishal@123"
 }
 
 > {% client.global.set("token", response.body.token) %}

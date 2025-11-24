@@ -49,4 +49,21 @@ public class AppointmentController {
         return ResponseEntity.ok().body(appointment);
     }
 
+    @GetMapping("/internal/today/count")
+    public ResponseEntity<Long> getTodaysAppointments(){
+        Long appointments=appointmentService.getTodaysAppointments();
+        return ResponseEntity.ok().body(appointments);
+    }
+
+    @GetMapping("/internal/month/count")
+    public ResponseEntity<Long> getMonthlyAppointments(){
+        Long appointments=appointmentService.getMonthlyAppointments();
+        return ResponseEntity.ok().body(appointments);
+    }
+    @GetMapping("/internal/status/{status}/count")
+    public ResponseEntity<Long> getAppointmentCountByStatus(@PathVariable String status){
+        Long appointments=appointmentService.getAppointmentCountByStatus(status);
+        return ResponseEntity.ok().body(appointments);
+    }
+
 }

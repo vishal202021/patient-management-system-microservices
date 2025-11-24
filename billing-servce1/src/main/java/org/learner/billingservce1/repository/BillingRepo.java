@@ -7,4 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface BillingRepo extends JpaRepository<BillingAccount,String> {
 
+    Long countByStatus(String status);
 }

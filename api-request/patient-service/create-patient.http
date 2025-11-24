@@ -4,11 +4,11 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
-  "name": "Vishal Jadhav",
-  "email": "vishaljadhav55429@gmail.com",
+  "name": "Mahesh Jadhav",
+  "email": "maheshjadhav@gmail.com",
   "address": "Arangoan Jadhav Mala",
-  "dateOfBirth": "2001-10-15",
-  "registeredDate": "2025-11-13"
+  "dateOfBirth": "1880-12-18",
+  "registeredDate": "2025-11-21"
 }
 
 

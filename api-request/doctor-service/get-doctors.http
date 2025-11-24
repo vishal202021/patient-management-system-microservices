@@ -1,3 +1,4 @@
 ### GET request to example server
-GET
+GET http://localhost:4004/api/doctor
+Authorization: Bearer {{token}}
 ###

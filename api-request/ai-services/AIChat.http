@@ -1,0 +1,9 @@
+### Post request to AI s
+POST http://localhost:4004/api/ai/chat/ADMIN
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Give me the total income."
+}
+###

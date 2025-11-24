@@ -11,10 +11,24 @@ import java.util.List;
 public class BillingService {
 
     private final BillingRepo billingRepo;
+    private final long FIXED_AMOUNT = 1500;
+
     public BillingService(BillingRepo billingRepo) {
         this.billingRepo = billingRepo;
     }
     public List<BillingAccount> getAllBillingAccounts() {
         return billingRepo.findAll();
+    }
+
+    public Long getCountByStatus(String status) {
+        return billingRepo.countByStatus(status);
+    }
+
+    public Long getTotalRevenue() {
+        Long activeCount=billingRepo.countByStatus("ACTIVE");
+        if(activeCount==null||activeCount<0){
+            return 0L;
+        }
+        return activeCount*FIXED_AMOUNT;
     }
 }
